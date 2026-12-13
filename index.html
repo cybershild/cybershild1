@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShield — منصة الأمن السيبراني والمحتوى التوعوي والكورسات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="logo">
+        <span class="logo-badge">CS</span>
+        <span>CyberShield</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#content">المحتوى التعليمي</a>
+        <a href="#media">الفيديوهات والكورسات</a>
+        <a href="#workspace">الاختبارات والمهام</a>
+      </nav>
+
+      <a href="#workspace" class="btn btn-primary btn-sm">مساحتك</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="tag">محتوى + فيديوهات وكورسات + اختبارات ومهام</span>
+          <h1>منصة متكاملة للتوعية وكورسات الأمن السيبراني</h1>
+          <p>
+            محتوى تعليمي وتوعوي منظم في حماية الحسابات والتصيد والشبكات والأجهزة وتطوير الويب،
+            مع فيديوهات توعية وكورسات من يوتيوب مباشرة داخل الموقع، واختبارات ومهام وملاحظات خاصة بحسابك فقط.
+          </p>
+          <div class="hero-actions">
+            <a href="#content" class="btn btn-primary">تصفح المحتوى</a>
+            <a href="#media" class="btn btn-light">الفيديوهات والكورسات</a>
+          </div>
+        </div>
+
+        <aside class="login-box" id="authBox"></aside>
+      </div>
+    </section>
+
+    <section id="content" class="section">
+      <div class="wrap">
+        <div class="sec-header">
+          <div>
+            <h2>المحتوى التعليمي والتوعوي</h2>
+            <p>دروس وشروحات عملية مصنفة حسب المجال مع خطوات تنفيذ واضحة.</p>
+          </div>
+          <div id="contentFilterBar" class="filters"></div>
+        </div>
+        <div id="contentList" class="grid-2"></div>
+      </div>
+    </section>
+
+    <section id="media" class="section section-alt">
+      <div class="wrap">
+        <div class="sec-header">
+          <div>
+            <h2>فيديوهات التوعية والكورسات من يوتيوب</h2>
+            <p>مشغل يوتيوب مباشر داخل البطاقات مع إمكانية العرض المكبّر وحفظ الإتمام.</p>
+          </div>
+          <div id="kindFilterBar" class="filters"></div>
+        </div>
+        <div id="mediaList" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section id="workspace" class="section">
+      <div class="wrap">
+        <div class="sec-header">
+          <div>
+            <h2>الاختبارات والمهام والملاحظات</h2>
+            <p>كل مستخدم يدخل بحسابه يرى اختياراته ومهامه وملاحظاته وسجله الخاص فقط.</p>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-pane="pane-quiz">الاختبارات</button>
+          <button class="tab" data-pane="pane-tasks">المهام</button>
+          <button class="tab" data-pane="pane-notes">الملاحظات</button>
+          <button class="tab" data-pane="pane-badges">الشارات والسجل</button>
+        </div>
+
+        <div id="pane-quiz" class="pane active">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+              <label for="quizSelect" style="font-weight:700;">اختر الاختبار:</label>
+              <select id="quizSelect" class="input" style="max-width:360px;"></select>
+            </div>
+            <div id="quizBox"></div>
+            <div style="margin-top:0.9rem;display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;">
+              <button id="submitQuizBtn" class="btn btn-primary">حفظ النتيجة</button>
+              <span id="quizResultText" style="display:none;font-weight:700;color:var(--brand-hover);"></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="pane-tasks" class="pane">
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin-top:0;">إضافة مهمة</h3>
+              <form id="taskForm">
+                <div class="form-row">
+                  <label for="taskTitle">عنوان المهمة</label>
+                  <input id="taskTitle" class="input" type="text" placeholder="مثال: مراجعة صلاحيات التطبيقات" required>
+                </div>
+                <div class="form-row">
+                  <label for="taskPriority">الأولوية</label>
+                  <select id="taskPriority" class="input">
+                    <option value="عالية">عالية</option>
+                    <option value="متوسطة" selected>متوسطة</option>
+                    <option value="عادية">عادية</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary">إضافة</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;">مهامك</h3>
+              <div id="tasksList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="pane-notes" class="pane">
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin-top:0;">إضافة ملاحظة</h3>
+              <form id="noteForm">
+                <div class="form-row">
+                  <label for="noteTitle">العنوان</label>
+                  <input id="noteTitle" class="input" type="text" placeholder="عنوان الملاحظة" required>
+                </div>
+                <div class="form-row">
+                  <label for="noteBody">النص</label>
+                  <textarea id="noteBody" class="input" rows="3" placeholder="اكتب ملاحظتك هنا..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">حفظ</button>
+              </form>
+            </div>
+            <div>
+              <h3 style="margin-top:0;">ملاحظاتك</h3>
+              <div id="notesList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="pane-badges" class="pane">
+          <div id="badgesList" class="grid-2" style="margin-bottom:1.1rem;"></div>
+          <div class="card">
+            <h3 style="margin-top:0;">سجل نشاطك</h3>
+            <div id="logsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+      <strong>CyberShield</strong>
+      <span>منصة التوعية وكورسات الأمن السيبراني</span>
+    </div>
+  </footer>
+
+  <!-- Modal for Full Lesson or Expanded YouTube Video -->
+  <div id="detailModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
+        <h3 id="detailTitle" style="margin:0;font-size:1.08rem;"></h3>
+        <button class="btn btn-light btn-sm" onclick="closeDetailModal()">إغلاق</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
